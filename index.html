@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -8,179 +9,151 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap');
 
-:root {
-  --bg: #10110f;
-  --panel: #191b18;
-  --panel2: #20221e;
-  --text: #e5e1d5;
-  --muted: #8d9185;
-  --accent: #a33b36;
-  --border: #34362f;
-}
-
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: #10110f;
+  color: #e8e5dc;
   font-family: 'IBM Plex Sans Thai', sans-serif;
 }
 
 header {
-  background: #151612;
-  border-bottom: 1px solid var(--border);
-  padding: 22px 7%;
+  background: #171815;
+  border-bottom: 1px solid #34362f;
+  padding: 20px;
 }
 
-.header-inner {
-  max-width: 1100px;
+.header {
+  max-width: 1050px;
   margin: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .logo {
-  font-size: 28px;
+  font-size: 30px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 3px;
 }
 
-.logo span {
-  color: var(--accent);
-}
+.logo span { color: #ad3939; }
 
-.tagline {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-nav {
-  display: flex;
-  gap: 20px;
+.subtitle {
+  font-size: 11px;
+  color: #888;
 }
 
 nav a {
-  color: var(--muted);
+  color: #aaa;
   text-decoration: none;
-  font-size: 14px;
+  margin-left: 15px;
+  font-size: 13px;
 }
 
-nav a:hover {
-  color: white;
-}
+nav a:hover { color: white; }
 
 .hero {
-  padding: 75px 20px 65px;
   text-align: center;
-  background:
-    linear-gradient(rgba(12,13,11,.83),rgba(12,13,11,.95)),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 3px,
-      #292b25 4px
-    );
-  border-bottom: 1px solid var(--border);
+  padding: 65px 20px;
+  background: linear-gradient(180deg,#211816,#10110f);
+  border-bottom: 1px solid #34362f;
 }
 
 .hero h1 {
-  font-size: clamp(32px,6vw,52px);
+  font-size: clamp(30px,6vw,48px);
   margin: 0;
-  letter-spacing: 4px;
 }
 
-.hero h1 span {
-  color: var(--accent);
-}
+.hero h1 span { color: #ad3939; }
 
 .hero p {
-  color: var(--muted);
+  color: #999;
   font-size: 14px;
-  margin-top: 15px;
 }
 
-.hero .warning {
-  color: #a35b55;
-  font-size: 12px;
-  margin-top: 30px;
-}
+.hero small { color: #a34d48; }
 
 .container {
-  max-width: 1100px;
+  max-width: 1050px;
   margin: 35px auto;
   padding: 0 20px;
 }
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(2,1fr);
   gap: 12px;
-  margin-bottom: 25px;
+  margin-bottom: 30px;
 }
 
 .stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
+  background: #191b18;
+  border: 1px solid #34362f;
   padding: 18px;
   text-align: center;
 }
 
 .stat strong {
   display: block;
-  font-size: 25px;
-  color: #b34c43;
+  font-size: 27px;
+  color: #b34842;
 }
 
-.stat small {
-  color: var(--muted);
+.stat span {
+  font-size: 12px;
+  color: #888;
 }
 
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 15px;
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
-.toolbar h2 {
-  font-size: 20px;
-  margin: 0;
-}
+.toolbar h2 { font-size: 20px; }
 
 button {
   font-family: inherit;
   cursor: pointer;
 }
 
-.primary-btn {
-  background: var(--accent);
+.primary {
+  background: #a63838;
   color: white;
   border: none;
-  padding: 11px 20px;
+  padding: 12px 20px;
   border-radius: 3px;
   font-size: 14px;
 }
 
-.primary-btn:hover {
-  background: #c04a43;
+.primary:hover { background: #c44b4b; }
+
+.secondary {
+  background: transparent;
+  color: #aaa;
+  border: 1px solid #444;
+  padding: 11px 18px;
 }
 
 .search {
   width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 13px;
+  background: #191b18;
   color: white;
+  border: 1px solid #34362f;
+  padding: 13px;
   font-family: inherit;
-  margin-bottom: 16px;
   outline: none;
+  margin-bottom: 15px;
 }
+
+.search:focus { border-color: #a63838; }
 
 .categories {
   display: flex;
@@ -190,107 +163,34 @@ button {
 }
 
 .category {
-  background: var(--panel);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 7px 14px;
+  padding: 8px 13px;
+  background: #191b18;
+  border: 1px solid #34362f;
+  color: #999;
   font-size: 12px;
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .category.active,
 .category:hover {
+  background: #512525;
   color: white;
-  background: #512522;
-  border-color: var(--accent);
-}
-
-.post-list {
-  display: grid;
-  gap: 12px;
-}
-
-.post {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 20px;
-  transition: .2s;
-  cursor: pointer;
-}
-
-.post:hover {
-  border-color: #79504b;
-  background: var(--panel2);
-}
-
-.post-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-}
-
-.tag {
-  color: #c16c63;
-  background: #34201e;
-  padding: 3px 9px;
-  font-size: 11px;
-}
-
-.post h3 {
-  font-size: 18px;
-  font-weight: 500;
-  margin: 13px 0 8px;
-}
-
-.post p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 0;
-}
-
-.post-meta {
-  display: flex;
-  gap: 15px;
-  color: #73766d;
-  font-size: 11px;
-  margin-top: 16px;
-}
-
-.empty {
-  text-align: center;
-  padding: 50px 10px;
-  color: var(--muted);
-  border: 1px dashed var(--border);
-}
-
-footer {
-  border-top: 1px solid var(--border);
-  padding: 35px 20px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 60px;
+  border-color: #a63838;
 }
 
 /* FORM */
 
 .form-area {
   display: none;
-  background: var(--panel);
-  border: 1px solid var(--accent);
-  padding: 25px;
+  background: #191b18;
+  border: 1px solid #a63838;
+  padding: 24px;
   margin-bottom: 25px;
 }
 
-.form-area.show {
-  display: block;
-}
+.form-area.show { display: block; }
 
-.form-area h2 {
-  margin-top: 0;
-}
+.form-area h2 { margin-top: 0; }
 
 .form-area label {
   display: block;
@@ -301,32 +201,95 @@ footer {
 .form-area input,
 .form-area select,
 .form-area textarea {
+  display: block;
   width: 100%;
+  padding: 12px;
   background: #10110f;
   color: white;
-  border: 1px solid var(--border);
-  padding: 12px;
+  border: 1px solid #393b35;
+  border-radius: 3px;
   font-family: inherit;
-  outline: none;
+  font-size: 14px;
 }
 
 .form-area textarea {
+  min-height: 200px;
   resize: vertical;
-  min-height: 180px;
-  line-height: 1.8;
+  line-height: 1.9;
+}
+
+.form-area input:focus,
+.form-area select:focus,
+.form-area textarea:focus {
+  outline: none;
+  border-color: #a63838;
 }
 
 .form-buttons {
   display: flex;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
+  flex-wrap: wrap;
 }
 
-.cancel-btn {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 10px 18px;
+/* POSTS */
+
+.post-list {
+  display: grid;
+  gap: 12px;
+}
+
+.post {
+  background: #191b18;
+  border: 1px solid #34362f;
+  padding: 20px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.post:hover {
+  border-color: #a63838;
+  background: #20211d;
+}
+
+.tag {
+  display: inline-block;
+  background: #38201e;
+  color: #d27c70;
+  font-size: 11px;
+  padding: 4px 9px;
+}
+
+.post h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 13px 0 8px;
+}
+
+.post p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.meta {
+  color: #777;
+  font-size: 11px;
+  margin-top: 15px;
+}
+
+.empty {
+  text-align: center;
+  border: 1px dashed #444;
+  padding: 55px 15px;
+  color: #888;
+  line-height: 2;
+}
+
+.empty strong {
+  display: block;
+  font-size: 20px;
+  color: #b34842;
 }
 
 /* MODAL */
@@ -335,64 +298,68 @@ footer {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,.85);
-  z-index: 10;
+  background: rgba(0,0,0,.88);
+  z-index: 100;
   overflow-y: auto;
-  padding: 30px 15px;
+  padding: 25px 15px;
 }
 
-.modal.show {
-  display: block;
-}
+.modal.show { display: block; }
 
-.modal-content {
+.modal-box {
   max-width: 700px;
   margin: 30px auto;
-  padding: 30px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-}
-
-.modal-content h2 {
-  font-size: 25px;
-}
-
-.full-story {
-  white-space: pre-wrap;
-  line-height: 2;
-  color: #c9c6bb;
-  font-size: 15px;
+  background: #191b18;
+  border: 1px solid #444;
+  padding: 25px;
 }
 
 .close {
   float: right;
-  background: transparent;
+  background: none;
   border: none;
   color: white;
-  font-size: 25px;
+  font-size: 26px;
+}
+
+.story-text {
+  white-space: pre-wrap;
+  line-height: 2;
+  color: #ccc;
+  margin-top: 25px;
+}
+
+footer {
+  border-top: 1px solid #34362f;
+  text-align: center;
+  padding: 35px 15px;
+  color: #777;
+  font-size: 12px;
+  margin-top: 60px;
+}
+
+footer strong {
+  display: block;
+  color: #a63838;
+  font-size: 23px;
+  letter-spacing: 3px;
 }
 
 @media(max-width:600px) {
-  .header-inner {
-    flex-direction: column;
-    gap: 12px;
+  .header {
+    justify-content: center;
+    text-align: center;
   }
 
-  .stats {
-    gap: 6px;
-  }
+  nav { width: 100%; }
 
-  .stat {
-    padding: 12px 5px;
-  }
+  nav a { margin: 0 8px; }
 
-  .post {
-    padding: 15px;
-  }
+  .hero { padding: 50px 15px; }
 
-  .hero {
-    padding: 55px 15px;
-  }
+  .post { padding: 15px; }
+
+  .form-area { padding: 17px; }
 }
 </style>
 </head>
@@ -400,10 +367,10 @@ footer {
 <body>
 
 <header>
-  <div class="header-inner">
+  <div class="header">
     <div>
       <div class="logo">นก<span>เสรี</span></div>
-      <div class="tagline">THE UNKNOWN COMMUNITY</div>
+      <div class="subtitle">THE UNKNOWN COMMUNITY</div>
     </div>
 
     <nav>
@@ -417,9 +384,7 @@ footer {
 <section class="hero">
   <h1>ยินดีต้อนรับสู่ <span>นกเสรี</span></h1>
   <p>พื้นที่สำหรับเรื่องราวที่ไม่มีใครกล้าเล่า</p>
-  <div class="warning">
-    ⚠ บางเรื่องอาจไม่เหมาะกับการอ่านในเวลากลางคืน
-  </div>
+  <small>บางเรื่องราวอาจไม่มีคำอธิบาย</small>
 </section>
 
 <main class="container">
@@ -427,15 +392,12 @@ footer {
   <section class="stats">
     <div class="stat">
       <strong id="totalPosts">0</strong>
-      <small>เรื่องเล่าทั้งหมด</small>
+      <span>เรื่องเล่าทั้งหมด</span>
     </div>
+
     <div class="stat">
       <strong id="todayPosts">0</strong>
-      <small>เรื่องเล่าวันนี้</small>
-    </div>
-    <div class="stat">
-      <strong>●</strong>
-      <small>ระบบเว็บบอร์ดออนไลน์</small>
+      <span>เรื่องเล่าวันนี้</span>
     </div>
   </section>
 
@@ -443,63 +405,93 @@ footer {
 
     <div class="toolbar">
       <h2>▰ กระดานเรื่องเล่าลี้ลับ</h2>
-      <button type="button" class="primary-btn" id="openForm">
-  + เขียนเรื่องเล่า
-</button>
+
+      <button type="button" class="primary" id="openForm">
+        + เขียนเรื่องเล่า
+      </button>
     </div>
 
+    <!-- FORM -->
+
     <div class="form-area" id="formArea">
-      <h2>ส่งเรื่องเล่าของคุณ</h2>
+
+      <h2>เขียนเรื่องเล่าของคุณ</h2>
+
       <p style="color:#888;font-size:12px">
-        ทุกเรื่องราวมีที่มา และทุกความลับรอวันถูกเปิดเผย
+        แบ่งปันเรื่องราวที่คุณอยากให้ทุกคนได้รับรู้
       </p>
 
       <form id="storyForm">
 
-        <label>ชื่อเรื่อง</label>
-        <input id="title" maxlength="100"
-          placeholder="เรื่องที่ฉันไม่เคยเล่าให้ใครฟัง..." required>
+        <label for="title">ชื่อเรื่อง</label>
+        <input id="title" type="text" maxlength="100"
+          placeholder="ตั้งชื่อเรื่องเล่าของคุณ..." required>
 
-        <label>นามแฝงผู้เขียน</label>
-        <input id="author" maxlength="40"
-          placeholder="ไม่จำเป็นต้องใช้ชื่อจริง" required>
+        <label for="author">นามแฝงผู้เขียน</label>
+        <input id="author" type="text" maxlength="40"
+          placeholder="ใช้นามแฝงก็ได้" required>
 
-        <label>หมวดหมู่</label>
-        <select id="category">
-          <option>ประสบการณ์เจอผี</option>
-          <option>มหาวิทยาลัยลี้ลับ</option>
-          <option>บ้านร้างและสถานที่เฮี้ยน</option>
-          <option>ตำนานเมือง</option>
-          <option>เรื่องเล่าจากคนแปลกหน้า</option>
-          <option>เรื่องเหนือธรรมชาติ</option>
-          <option>เรื่องลึกลับอื่น ๆ</option>
+        <label for="category">หมวดหมู่</label>
+        <select id="category" required>
+          <option value="ประสบการณ์เจอผี">ประสบการณ์เจอผี</option>
+          <option value="เรื่องเล่าในรั้วมหาวิทยาลัย">เรื่องเล่าในรั้วมหาวิทยาลัย</option>
+          <option value="บ้านร้างและสถานที่เฮี้ยน">บ้านร้างและสถานที่เฮี้ยน</option>
+          <option value="ตำนาน">ตำนาน</option>
+          <option value="เรื่องเหนือธรรมชาติ">เรื่องเหนือธรรมชาติ</option>
+          <option value="เรื่องเล่าอื่น ๆ">เรื่องเล่าอื่น ๆ</option>
         </select>
 
-        <label>เนื้อหาเรื่องเล่า</label>
-        <textarea id="content"
-          placeholder="เริ่มเล่าเรื่องของคุณที่นี่..."
-          maxlength="10000" required></textarea>
+        <label for="content">เนื้อหาเรื่องเล่า</label>
+        <textarea id="content" maxlength="10000"
+          placeholder="เริ่มเขียนเรื่องราวของคุณที่นี่..."
+          required></textarea>
 
         <div class="form-buttons">
-          <button class="primary-btn" type="submit">
+          <button type="submit" class="primary">
             เผยแพร่เรื่องเล่า
           </button>
-          <button class="cancel-btn" type="button"
-            onclick="toggleForm()">ยกเลิก</button>
+
+          <button type="button" class="secondary" id="cancelForm">
+            ยกเลิก
+          </button>
         </div>
+
       </form>
     </div>
 
-    <input class="search" id="search"
-      placeholder="⌕ ค้นหาเรื่องเล่าที่คุณต้องการ...">
+    <!-- SEARCH -->
+
+    <input type="search" class="search" id="search"
+      placeholder="⌕ ค้นหาเรื่องเล่า...">
+
+    <!-- CATEGORIES -->
 
     <div class="categories" id="categories">
-      <button class="category active" data-category="ทั้งหมด">ทั้งหมด</button>
-      <button class="category" data-category="ประสบการณ์เจอผี">ประสบการณ์เจอผี</button>
-      <button class="category" data-category="เรื่องเล่ารั้วมหาวิทยาลัย">มหาวิทยาลัย</button>
-      <button class="category" data-category="บ้านร้างและสถานที่เฮี้ยน">สถานที่เฮี้ยน</button>
-      <button class="category" data-category="ตำนาน">ตำนาน</button>
-      <button class="category" data-category="เรื่องเหนือธรรมชาติ">เหนือธรรมชาติ</button>
+
+      <button class="category active" data-category="ทั้งหมด">
+        ทั้งหมด
+      </button>
+
+      <button class="category" data-category="ประสบการณ์เจอผี">
+        ประสบการณ์เจอผี
+      </button>
+
+      <button class="category" data-category="เรื่องเล่าในรั้วมหาวิทยาลัย">
+        เรื่องเล่าในรั้วมหาวิทยาลัย
+      </button>
+
+      <button class="category" data-category="บ้านร้างและสถานที่เฮี้ยน">
+        บ้านร้าง
+      </button>
+
+      <button class="category" data-category="ตำนาน">
+        ตำนาน
+      </button>
+
+      <button class="category" data-category="เรื่องเหนือธรรมชาติ">
+        เหนือธรรมชาติ
+      </button>
+
     </div>
 
     <div class="post-list" id="postList"></div>
@@ -508,257 +500,391 @@ footer {
 
   <section id="about" style="margin-top:55px">
     <h2>เกี่ยวกับนกเสรี</h2>
-    <p style="color:#999;font-size:14px;line-height:2">
-      นกเสรี คือพื้นที่รวบรวมเรื่องเล่าลี้ลับ
-      ประสบการณ์แปลกประหลาด ตำนาน และเหตุการณ์
-      ที่ยากจะหาคำอธิบายจากผู้คนทั่วทุกสารทิศ
 
-      ที่นี่ไม่มีข้อจำกัดว่าคุณจะเป็นใคร
-      ขอเพียงมีเรื่องราวที่อยากแบ่งปัน
+    <p style="color:#999;line-height:2;font-size:14px">
+      นกเสรี คือพื้นที่สำหรับรวบรวมเรื่องเล่า
+      ประสบการณ์ลึกลับ ตำนาน และเหตุการณ์
+      ที่ยากจะหาคำอธิบาย
+
+      <br><br>
+
+      ทุกคนสามารถแบ่งปันเรื่องราวของตัวเอง
+      และร่วมอ่านเรื่องราวจากสมาชิกคนอื่นได้
     </p>
   </section>
 
 </main>
 
 <footer>
-  <div style="font-size:20px;color:#a33b36">นกเสรี</div>
+  <strong>นกเสรี</strong>
   THE UNKNOWN COMMUNITY
   <p>บางเรื่องเล่าอาจไม่มีคำตอบ</p>
-  <p>© 2026 NOKSEREE COMMUNITY</p>
+  <p>© 2026 NOKSEREE</p>
 </footer>
 
-<!-- STORY MODAL -->
+<!-- READ STORY -->
 
 <div class="modal" id="storyModal">
-  <div class="modal-content">
-    <button class="close" onclick="closeModal()">×</button>
+  <div class="modal-box">
+
+    <button class="close" id="closeModal">×</button>
+
     <div id="modalCategory" class="tag"></div>
     <h2 id="modalTitle"></h2>
-    <div id="modalMeta" style="color:#888;font-size:12px"></div>
-    <hr style="border-color:#333;margin:20px 0">
-    <div id="modalContent" class="full-story"></div>
+    <div id="modalMeta" class="meta"></div>
+
+    <hr style="border-color:#34362f;margin-top:20px">
+
+    <div id="modalContent" class="story-text"></div>
+
   </div>
 </div>
 
 <script>
 
-// ตัวอย่างเรื่องเล่าเริ่มต้น
-const defaultStories = [
-{
- // เริ่มต้นด้วยกระดานเรื่องเล่าว่างเปล่า
-const defaultStories = [];
+// ==================================
+// 1. เริ่มต้นระบบด้วยฐานข้อมูลใหม่
+// ==================================
 
-// โหลดข้อมูลจากเครื่อง
-let stories = JSON.parse(
-  localStorage.getItem("nokseree_stories")
-);
+// ใช้ชื่อใหม่เพื่อไม่ดึงเรื่องตัวอย่างเก่ากลับมา
+const STORAGE_KEY = "nokseree_stories_v2";
 
-if (!Array.isArray(stories)) {
+let stories = [];
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  stories = saved ? JSON.parse(saved) : [];
+
+  if (!Array.isArray(stories)) {
+    stories = [];
+  }
+} catch (error) {
   stories = [];
-  saveStories();
-}
-];
-
-// โหลดข้อมูลจากเครื่อง
-let stories = JSON.parse(
- localStorage.getItem("nokseree_stories")
-);
-
-if (!Array.isArray(stories)) {
- stories = defaultStories;
- saveStories();
 }
 
 let activeCategory = "ทั้งหมด";
 
+
+// ==================================
+// 2. เชื่อมต่อปุ่มและส่วนต่าง ๆ
+// ==================================
+
+const openFormBtn = document.getElementById("openForm");
+const cancelFormBtn = document.getElementById("cancelForm");
+const formArea = document.getElementById("formArea");
+const storyForm = document.getElementById("storyForm");
+const postList = document.getElementById("postList");
+const searchInput = document.getElementById("search");
+
+
+// ==================================
+// 3. เปิดฟอร์ม
+// ==================================
+
+openFormBtn.addEventListener("click", function() {
+
+  formArea.classList.add("show");
+
+  formArea.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+});
+
+
+// ==================================
+// 4. ปิดฟอร์ม
+// ==================================
+
+cancelFormBtn.addEventListener("click", function() {
+
+  formArea.classList.remove("show");
+  storyForm.reset();
+
+});
+
+
+// ==================================
+// 5. บันทึกข้อมูล
+// ==================================
+
 function saveStories() {
- localStorage.setItem(
-  "nokseree_stories",
-  JSON.stringify(stories)
- );
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(stories)
+    );
+
+    return true;
+
+  } catch (error) {
+
+    alert("บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บ");
+
+    return false;
+
+  }
+
 }
 
-function toggleForm() {
- document.getElementById("formArea")
- .classList.toggle("show");
-}
+
+// ==================================
+// 6. เพิ่มเรื่องเล่า
+// ==================================
+
+storyForm.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  const author = document.getElementById("author").value.trim();
+  const category = document.getElementById("category").value;
+  const content = document.getElementById("content").value.trim();
+
+  if (!title || !author || !content) {
+    alert("กรุณากรอกข้อมูลให้ครบ");
+    return;
+  }
+
+  const newStory = {
+    id: Date.now(),
+    title: title,
+    author: author,
+    category: category,
+    content: content,
+    date: new Date().toLocaleDateString("th-TH")
+  };
+
+  stories.unshift(newStory);
+
+  if (!saveStories()) {
+    stories.shift();
+    return;
+  }
+
+  storyForm.reset();
+  formArea.classList.remove("show");
+
+  activeCategory = "ทั้งหมด";
+
+  document.querySelectorAll(".category").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.category === "ทั้งหมด"
+    );
+  });
+
+  searchInput.value = "";
+
+  renderStories();
+
+  alert("เผยแพร่เรื่องเล่าสำเร็จ!");
+
+  document.getElementById("stories").scrollIntoView({
+    behavior: "smooth"
+  });
+
+});
+
+
+// ==================================
+// 7. แสดงกระทู้
+// ==================================
 
 function renderStories() {
 
- const list = document.getElementById("postList");
- const keyword = document.getElementById("search")
- .value.toLowerCase();
+  postList.innerHTML = "";
 
- list.innerHTML = "";
+  const keyword = searchInput.value.trim().toLowerCase();
 
- const filtered = stories.filter(story => {
+  const filtered = stories.filter(story => {
 
-  const matchCategory =
-   activeCategory === "ทั้งหมด" ||
-   story.category === activeCategory;
+    const matchCategory =
+      activeCategory === "ทั้งหมด" ||
+      story.category === activeCategory;
 
-  const matchSearch =
-   story.title.toLowerCase().includes(keyword) ||
-   story.content.toLowerCase().includes(keyword) ||
-   story.author.toLowerCase().includes(keyword);
+    const matchSearch =
+      story.title.toLowerCase().includes(keyword) ||
+      story.content.toLowerCase().includes(keyword) ||
+      story.author.toLowerCase().includes(keyword);
 
-  return matchCategory && matchSearch;
- });
+    return matchCategory && matchSearch;
 
- filtered.forEach(story => {
+  });
 
-  const card = document.createElement("article");
-  card.className = "post";
-  card.tabIndex = 0;
+  if (filtered.length === 0) {
 
-  const top = document.createElement("div");
-  top.className = "post-top";
+    const empty = document.createElement("div");
+    empty.className = "empty";
 
-  const tag = document.createElement("span");
-  tag.className = "tag";
-  tag.textContent = story.category;
+    const heading = document.createElement("strong");
+    heading.textContent = stories.length === 0
+      ? "ยังไม่มีเรื่องเล่า"
+      : "ไม่พบเรื่องที่ค้นหา";
 
-  top.appendChild(tag);
+    const message = document.createElement("span");
+    message.textContent = stories.length === 0
+      ? "เป็นคนแรกที่มาแบ่งปันเรื่องราวในนกเสรี"
+      : "ลองค้นหาด้วยคำอื่น";
 
-  const title = document.createElement("h3");
-  title.textContent = story.title;
+    empty.append(heading, message);
+    postList.appendChild(empty);
 
-  const preview = document.createElement("p");
-  preview.textContent =
-   story.content.slice(0,130) +
-   (story.content.length > 130 ? "..." : "");
+  }
 
-  const meta = document.createElement("div");
-  meta.className = "post-meta";
-  meta.textContent =
-   "✎ " + story.author + "  ·  " + story.date;
+  filtered.forEach(story => {
 
-  card.append(top,title,preview,meta);
+    const card = document.createElement("article");
+    card.className = "post";
+    card.tabIndex = 0;
 
-  card.onclick = () => openStory(story.id);
-  card.onkeydown = e => {
-   if(e.key === "Enter") openStory(story.id);
-  };
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = story.category;
 
-  list.appendChild(card);
- });
+    const title = document.createElement("h3");
+    title.textContent = story.title;
 
- if(filtered.length === 0) {
-  list.innerHTML =
-   '<div class="empty">ไม่พบเรื่องเล่าที่คุณค้นหา...</div>';
- }
+    const preview = document.createElement("p");
+    preview.textContent =
+      story.content.length > 150
+        ? story.content.slice(0,150) + "..."
+        : story.content;
 
- updateStats();
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = "✎ " + story.author + " · " + story.date;
+
+    card.append(tag, title, preview, meta);
+
+    card.addEventListener("click", function() {
+      openStory(story.id);
+    });
+
+    card.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        openStory(story.id);
+      }
+    });
+
+    postList.appendChild(card);
+
+  });
+
+  updateStats();
+
 }
+
+
+// ==================================
+// 8. อัปเดตจำนวนกระทู้
+// ==================================
 
 function updateStats() {
 
- document.getElementById("totalPosts")
- .textContent = stories.length;
+  document.getElementById("totalPosts").textContent =
+    stories.length;
 
- const today = new Date().toLocaleDateString('th-TH');
+  const today = new Date().toLocaleDateString("th-TH");
 
- document.getElementById("todayPosts")
- .textContent = stories.filter(s => s.date === today).length;
+  const todayCount = stories.filter(story => {
+    return story.date === today;
+  }).length;
+
+  document.getElementById("todayPosts").textContent =
+    todayCount;
+
 }
 
-// เปิดอ่านเรื่องเต็ม
+
+// ==================================
+// 9. เปิดอ่านเรื่องเต็ม
+// ==================================
+
 function openStory(id) {
 
- const story = stories.find(s => s.id === id);
- if(!story) return;
+  const story = stories.find(item => item.id === id);
 
- document.getElementById("modalCategory")
- .textContent = story.category;
+  if (!story) return;
 
- document.getElementById("modalTitle")
- .textContent = story.title;
+  document.getElementById("modalCategory").textContent =
+    story.category;
 
- document.getElementById("modalMeta")
- .textContent = "ผู้เขียน: " + story.author +
- " · " + story.date;
+  document.getElementById("modalTitle").textContent =
+    story.title;
 
- document.getElementById("modalContent")
- .textContent = story.content;
+  document.getElementById("modalMeta").textContent =
+    "ผู้เขียน: " + story.author + " · " + story.date;
 
- document.getElementById("storyModal")
- .classList.add("show");
+  document.getElementById("modalContent").textContent =
+    story.content;
+
+  document.getElementById("storyModal").classList.add("show");
+
 }
 
-function closeModal() {
- document.getElementById("storyModal")
- .classList.remove("show");
-}
 
-// เพิ่มเรื่องเล่าใหม่
-document.getElementById("storyForm")
-.addEventListener("submit", function(e) {
+// ==================================
+// 10. ปิดหน้าต่างอ่านเรื่อง
+// ==================================
 
- e.preventDefault();
-
- const story = {
-  id: Date.now(),
-  title: document.getElementById("title").value.trim(),
-  author: document.getElementById("author").value.trim(),
-  category: document.getElementById("category").value,
-  content: document.getElementById("content").value.trim(),
-  date: new Date().toLocaleDateString('th-TH')
- };
-
- if(!story.title || !story.author || !story.content) {
-  alert("กรุณากรอกข้อมูลให้ครบ");
-  return;
- }
-
- stories.unshift(story);
-
- saveStories();
-  // เปิดและปิดฟอร์มเขียนเรื่องเล่า
-document.getElementById("openForm")
+document.getElementById("closeModal")
 .addEventListener("click", function() {
-  document.getElementById("formArea")
-    .classList.toggle("show");
 
-  document.getElementById("formArea")
-    .scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-});
- renderStories();
-
- this.reset();
- toggleForm();
-
- alert("เรื่องเล่าของคุณถูกเพิ่มแล้ว");
+  document.getElementById("storyModal")
+    .classList.remove("show");
 
 });
 
-// ค้นหา
-document.getElementById("search")
-.addEventListener("input", renderStories);
-
-// กรองหมวดหมู่
-document.getElementById("categories")
-.addEventListener("click", function(e) {
-
- if(!e.target.classList.contains("category")) return;
-
- document.querySelectorAll(".category")
- .forEach(btn => btn.classList.remove("active"));
-
- e.target.classList.add("active");
-
- activeCategory = e.target.dataset.category;
-
- renderStories();
-});
-
-// ปิดหน้าต่างเมื่อคลิกพื้นหลัง
 document.getElementById("storyModal")
-.addEventListener("click", function(e) {
- if(e.target === this) closeModal();
+.addEventListener("click", function(event) {
+
+  if (event.target === this) {
+    this.classList.remove("show");
+  }
+
 });
+
+
+// ==================================
+// 11. ค้นหา
+// ==================================
+
+searchInput.addEventListener("input", function() {
+  renderStories();
+});
+
+
+// ==================================
+// 12. กรองหมวดหมู่
+// ==================================
+
+document.getElementById("categories")
+.addEventListener("click", function(event) {
+
+  const button = event.target.closest(".category");
+
+  if (!button) return;
+
+  document.querySelectorAll(".category").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+
+  activeCategory = button.dataset.category;
+
+  renderStories();
+
+});
+
+
+// ==================================
+// 13. เริ่มต้นเว็บ
+// ==================================
 
 renderStories();
 
