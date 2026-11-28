@@ -542,33 +542,25 @@ footer strong {
 
 <script>
 
-// ==================================
-// 1. เริ่มต้นระบบด้วยฐานข้อมูลใหม่
-// ==================================
 
-// ใช้ชื่อใหม่เพื่อไม่ดึงเรื่องตัวอย่างเก่ากลับมา
-const STORAGE_KEY = "nokseree_stories_v2";
+// ======================================
+// NOKSEREE : SUPABASE CONNECTION
+// ======================================
+
+// 1. ใส่ข้อมูล Supabase ของคุณตรงนี้
+const SUPABASE_URL = "https://fkfqhleavzzkisnznriq.supabase.co";
+const SUPABASE_KEY = "sb_secret_mTa3_yPX5ZfUQX-KPMQGbw_71xuLGXk";
+
+// เชื่อมต่อฐานข้อมูล
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 let stories = [];
-
-try {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  stories = saved ? JSON.parse(saved) : [];
-
-  if (!Array.isArray(stories)) {
-    stories = [];
-  }
-} catch (error) {
-  stories = [];
-}
-
 let activeCategory = "ทั้งหมด";
 
-
-// ==================================
-// 2. เชื่อมต่อปุ่มและส่วนต่าง ๆ
-// ==================================
-
+// 2. เชื่อมปุ่มต่าง ๆ
 const openFormBtn = document.getElementById("openForm");
 const cancelFormBtn = document.getElementById("cancelForm");
 const formArea = document.getElementById("formArea");
@@ -576,68 +568,56 @@ const storyForm = document.getElementById("storyForm");
 const postList = document.getElementById("postList");
 const searchInput = document.getElementById("search");
 
-
-// ==================================
-// 3. เปิดฟอร์ม
-// ==================================
-
-openFormBtn.addEventListener("click", function() {
-
+// 3. เปิดฟอร์มเขียนเรื่องเล่า
+openFormBtn.addEventListener("click", () => {
   formArea.classList.add("show");
 
   formArea.scrollIntoView({
     behavior: "smooth",
     block: "center"
   });
-
 });
 
-
-// ==================================
 // 4. ปิดฟอร์ม
-// ==================================
-
-cancelFormBtn.addEventListener("click", function() {
-
+cancelFormBtn.addEventListener("click", () => {
   formArea.classList.remove("show");
   storyForm.reset();
-
 });
 
+// 5. ดึงเรื่องเล่าทั้งหมดจากฐานข้อมูล
+async function loadStories() {
 
-// ==================================
-// 5. บันทึกข้อมูล
-// ==================================
+  postList.innerHTML =
+    '<div class="empty">กำลังโหลดเรื่องเล่า...</div>';
 
-function saveStories() {
+  const { data, error } = await db
+    .from("stories")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-  try {
-
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(stories)
-    );
-
-    return true;
-
-  } catch (error) {
-
-    alert("บันทึกข้อมูลไม่สำเร็จ กรุณาตรวจสอบพื้นที่จัดเก็บ");
-
-    return false;
-
+  if (error) {
+    console.error(error);
+    postList.innerHTML =
+      '<div class="empty">โหลดเรื่องเล่าไม่สำเร็จ กรุณาลองใหม่</div>';
+    return;
   }
 
+  stories = data.map(story => ({
+    ...story,
+    date: new Date(story.created_at).toLocaleDateString("th-TH")
+  }));
+
+  renderStories();
 }
 
-
-// ==================================
-// 6. เพิ่มเรื่องเล่า
-// ==================================
-
-storyForm.addEventListener("submit", function(event) {
+// 6. เผยแพร่เรื่องเล่าออนไลน์
+storyForm.addEventListener("submit", async (event) => {
 
   event.preventDefault();
+
+  const submitButton = storyForm.querySelector(
+    'button[type="submit"]'
+  );
 
   const title = document.getElementById("title").value.trim();
   const author = document.getElementById("author").value.trim();
@@ -649,19 +629,24 @@ storyForm.addEventListener("submit", function(event) {
     return;
   }
 
-  const newStory = {
-    id: Date.now(),
-    title: title,
-    author: author,
-    category: category,
-    content: content,
-    date: new Date().toLocaleDateString("th-TH")
-  };
+  submitButton.disabled = true;
+  submitButton.textContent = "กำลังเผยแพร่...";
 
-  stories.unshift(newStory);
+  const { error } = await db
+    .from("stories")
+    .insert([{
+      title,
+      author,
+      category,
+      content
+    }]);
 
-  if (!saveStories()) {
-    stories.shift();
+  submitButton.disabled = false;
+  submitButton.textContent = "เผยแพร่เรื่องเล่า";
+
+  if (error) {
+    console.error(error);
+    alert("เผยแพร่ไม่สำเร็จ: " + error.message);
     return;
   }
 
@@ -679,7 +664,7 @@ storyForm.addEventListener("submit", function(event) {
 
   searchInput.value = "";
 
-  renderStories();
+  await loadStories();
 
   alert("เผยแพร่เรื่องเล่าสำเร็จ!");
 
@@ -689,11 +674,7 @@ storyForm.addEventListener("submit", function(event) {
 
 });
 
-
-// ==================================
-// 7. แสดงกระทู้
-// ==================================
-
+// 7. แสดงเรื่องเล่า
 function renderStories() {
 
   postList.innerHTML = "";
@@ -712,7 +693,6 @@ function renderStories() {
       story.author.toLowerCase().includes(keyword);
 
     return matchCategory && matchSearch;
-
   });
 
   if (filtered.length === 0) {
@@ -732,7 +712,6 @@ function renderStories() {
 
     empty.append(heading, message);
     postList.appendChild(empty);
-
   }
 
   filtered.forEach(story => {
@@ -751,38 +730,33 @@ function renderStories() {
     const preview = document.createElement("p");
     preview.textContent =
       story.content.length > 150
-        ? story.content.slice(0,150) + "..."
+        ? story.content.slice(0, 150) + "..."
         : story.content;
 
     const meta = document.createElement("div");
     meta.className = "meta";
-    meta.textContent = "✎ " + story.author + " · " + story.date;
+    meta.textContent =
+      "✎ " + story.author + " · " + story.date;
 
     card.append(tag, title, preview, meta);
 
-    card.addEventListener("click", function() {
+    card.addEventListener("click", () => {
       openStory(story.id);
     });
 
-    card.addEventListener("keydown", function(event) {
+    card.addEventListener("keydown", event => {
       if (event.key === "Enter") {
         openStory(story.id);
       }
     });
 
     postList.appendChild(card);
-
   });
 
   updateStats();
-
 }
 
-
-// ==================================
-// 8. อัปเดตจำนวนกระทู้
-// ==================================
-
+// 8. อัปเดตจำนวนเรื่องเล่า
 function updateStats() {
 
   document.getElementById("totalPosts").textContent =
@@ -796,14 +770,9 @@ function updateStats() {
 
   document.getElementById("todayPosts").textContent =
     todayCount;
-
 }
 
-
-// ==================================
-// 9. เปิดอ่านเรื่องเต็ม
-// ==================================
-
+// 9. เปิดอ่านเรื่องเล่า
 function openStory(id) {
 
   const story = stories.find(item => item.id === id);
@@ -823,47 +792,28 @@ function openStory(id) {
     story.content;
 
   document.getElementById("storyModal").classList.add("show");
-
 }
 
-
-// ==================================
 // 10. ปิดหน้าต่างอ่านเรื่อง
-// ==================================
-
 document.getElementById("closeModal")
-.addEventListener("click", function() {
-
+.addEventListener("click", () => {
   document.getElementById("storyModal")
     .classList.remove("show");
-
 });
 
 document.getElementById("storyModal")
-.addEventListener("click", function(event) {
-
-  if (event.target === this) {
-    this.classList.remove("show");
+.addEventListener("click", event => {
+  if (event.target === event.currentTarget) {
+    event.currentTarget.classList.remove("show");
   }
-
 });
 
+// 11. ระบบค้นหา
+searchInput.addEventListener("input", renderStories);
 
-// ==================================
-// 11. ค้นหา
-// ==================================
-
-searchInput.addEventListener("input", function() {
-  renderStories();
-});
-
-
-// ==================================
-// 12. กรองหมวดหมู่
-// ==================================
-
+// 12. ระบบหมวดหมู่
 document.getElementById("categories")
-.addEventListener("click", function(event) {
+.addEventListener("click", event => {
 
   const button = event.target.closest(".category");
 
@@ -878,15 +828,10 @@ document.getElementById("categories")
   activeCategory = button.dataset.category;
 
   renderStories();
-
 });
 
-
-// ==================================
-// 13. เริ่มต้นเว็บ
-// ==================================
-
-renderStories();
+// 13. เริ่มต้นโหลดข้อมูลจากออนไลน์
+loadStories();
 
 </script>
 
