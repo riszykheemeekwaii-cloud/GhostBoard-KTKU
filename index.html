@@ -443,9 +443,9 @@ footer {
 
     <div class="toolbar">
       <h2>▰ กระดานเรื่องเล่าลี้ลับ</h2>
-      <button class="primary-btn" onclick="toggleForm()">
-        + เขียนเรื่องเล่า
-      </button>
+      <button type="button" class="primary-btn" id="openForm">
+  + เขียนเรื่องเล่า
+</button>
     </div>
 
     <div class="form-area" id="formArea">
@@ -713,6 +713,18 @@ document.getElementById("storyForm")
  stories.unshift(story);
 
  saveStories();
+  // เปิดและปิดฟอร์มเขียนเรื่องเล่า
+document.getElementById("openForm")
+.addEventListener("click", function() {
+  document.getElementById("formArea")
+    .classList.toggle("show");
+
+  document.getElementById("formArea")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+});
  renderStories();
 
  this.reset();
