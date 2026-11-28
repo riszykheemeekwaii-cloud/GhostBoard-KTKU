@@ -33,4 +33,3 @@ with check (
 );
 
 grant select, insert on public.stories to anon, authenticated;
-grant usage, select on sequence public.stories_id_seq to anon, authenticated;
